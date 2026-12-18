@@ -197,7 +197,7 @@ export default {
       tracking: 'No tracking, no advertising, no privacy-compromising analytics',
       openSource: 'Open source — anyone can inspect exactly what it does',
     },
-    note: 'No asterisks, either: city names are resolved on-device too, from a bundled place dataset — so Photrail needs no network at all to build your travel history. It works entirely offline, airplane mode included. The extras stay optional: compare links carry your countries inside the link itself, and Game Center only receives your counts if you switch it on.',
+    note: 'No asterisks, either: city names are resolved on-device too, from a bundled place dataset — so Photrail needs no network at all to build your travel history. It works entirely offline, airplane mode included. The extras stay optional: compare links carry your countries inside the link itself, Game Center only receives your counts if you switch it on, and if you report a problem with a trip, your own mail app opens with a short report you can read and edit first. It holds no photos, exact locations or dates, and is only used to fix the problem.',
     photrailTitle: 'Photrail',
     othersTitle: 'Typical cloud apps',
     photrail: {
@@ -432,7 +432,7 @@ export default {
     licenseLink: 'GPLv3 License',
     privacyTitle: 'Privacy statement:',
     privacyBody:
-      ' Photrail processes your photos entirely on your device. It never uploads your images, requires no account, and includes no advertising or privacy-compromising analytics. Everything — including city names — is resolved on-device, so it works fully offline with no network at all. The full source code is available for inspection on GitHub.',
+      ' Photrail processes your photos entirely on your device. It never uploads your images, requires no account, and includes no advertising or privacy-compromising analytics. Everything — including city names — is resolved on-device, so it works fully offline with no network at all. If you report a problem with a trip, Photrail opens your own mail app with a report you can read and edit before you send it. It contains no photos, exact locations or dates, and is only used to fix the problem. The full source code is available for inspection on GitHub.',
     copyright: '© {year} Photrail. All rights reserved.',
     madeFor: 'Open source under the GPLv3 License · Made for travelers, not advertisers.',
     appStoreAria: 'App Store',

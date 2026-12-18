@@ -197,7 +197,7 @@ export default {
       tracking: 'Geen tracking, geen advertenties, geen privacyschendende analyse',
       openSource: 'Open source — iedereen kan precies zien wat het doet',
     },
-    note: 'Geen sterretjes: ook stadsnamen worden op je toestel opgezocht, uit een ingebouwde plaatsendataset — dus Photrail heeft helemaal geen netwerk nodig om je reisgeschiedenis op te bouwen. Het werkt volledig offline, vliegtuigmodus inbegrepen. De extra’s blijven optioneel: vergelijklinks dragen je landen in de link zelf, en Game Center krijgt je aantallen enkel als je het aanzet.',
+    note: 'Geen sterretjes: ook stadsnamen worden op je toestel opgezocht, uit een ingebouwde plaatsendataset — dus Photrail heeft helemaal geen netwerk nodig om je reisgeschiedenis op te bouwen. Het werkt volledig offline, vliegtuigmodus inbegrepen. De extra’s blijven optioneel: vergelijklinks dragen je landen in de link zelf, Game Center krijgt je aantallen enkel als je het aanzet, en als je een probleem met een reis meldt, opent je eigen mail-app met een kort rapport dat je eerst kunt lezen en aanpassen. Er staan geen foto’s, exacte locaties of data in, en het wordt enkel gebruikt om het probleem op te lossen.',
     photrailTitle: 'Photrail',
     othersTitle: 'Typische cloud-apps',
     photrail: {
@@ -432,7 +432,7 @@ export default {
     licenseLink: 'GPLv3-licentie',
     privacyTitle: 'Privacyverklaring:',
     privacyBody:
-      ' Photrail verwerkt je foto’s volledig op je toestel. Het uploadt je afbeeldingen nooit, vereist geen account en bevat geen advertenties of privacyschendende analyse. Alles — ook stadsnamen — wordt op je toestel opgezocht, dus het werkt volledig offline, zonder enig netwerk. De volledige broncode is ter inzage beschikbaar op GitHub.',
+      ' Photrail verwerkt je foto’s volledig op je toestel. Het uploadt je afbeeldingen nooit, vereist geen account en bevat geen advertenties of privacyschendende analyse. Alles — ook stadsnamen — wordt op je toestel opgezocht, dus het werkt volledig offline, zonder enig netwerk. Meld je een probleem met een reis, dan opent Photrail je eigen mail-app met een rapport dat je kunt lezen en aanpassen voor je het verstuurt. Er staan geen foto’s, exacte locaties of data in, en het wordt enkel gebruikt om het probleem op te lossen. De volledige broncode is ter inzage beschikbaar op GitHub.',
     copyright: '© {year} Photrail. Alle rechten voorbehouden.',
     madeFor: 'Open source onder de GPLv3-licentie · Gemaakt voor reizigers, niet voor adverteerders.',
     appStoreAria: 'App Store',
