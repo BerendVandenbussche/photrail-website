@@ -15,7 +15,7 @@ dark-first** design language that mirrors the app.
 - **Vite** 5
 - **Tailwind CSS** 3 (custom Photrail palette derived from the app)
 - **exifr** — client-side EXIF parsing (the interactive demo)
-- **Leaflet** + CARTO tiles — Apple-Maps-style map (no API key, no backend)
+- **Leaflet** + OpenStreetMap tiles — themed light/dark map (no API key, no backend)
 - **vue-i18n** — English 🇬🇧 + Dutch 🇳🇱, with a language picker
 
 No backend. No tracking. Everything runs in the browser.

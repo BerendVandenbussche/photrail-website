@@ -1,26 +1,24 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import 'leaflet/dist/leaflet.css'
-import type { Map as LeafletMap, TileLayer, Marker } from 'leaflet'
+import type { Map as LeafletMap, Marker } from 'leaflet'
 import { useI18n } from 'vue-i18n'
-import { useTheme } from '@/composables/useTheme'
 
 const props = defineProps<{ lat: number; lng: number; altitude?: number | null }>()
 
 const { t } = useI18n()
-const { isDark } = useTheme()
 const el = ref<HTMLDivElement | null>(null)
 
 let L: typeof import('leaflet') | null = null
 let map: LeafletMap | null = null
-let tiles: TileLayer | null = null
 let marker: Marker | null = null
 
-// Clean, label-light raster tiles that read close to Apple Maps. No API key.
-const LIGHT = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
-const DARK = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+// OpenStreetMap's standard tiles: no API key. There is no dark variant, so dark
+// mode is a CSS filter on the tile layer (see `.leaflet-tile-pane` in style.css).
+// The tile policy requires the attribution and a Referer header.
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const ATTR =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
 function brandPin(): import('leaflet').DivIcon {
   return L!.divIcon({
@@ -46,7 +44,11 @@ async function init() {
     scrollWheelZoom: false,
     attributionControl: true,
   })
-  tiles = L.tileLayer(isDark.value ? DARK : LIGHT, { attribution: ATTR, maxZoom: 19 }).addTo(map)
+  L.tileLayer(TILES, {
+    attribution: ATTR,
+    maxZoom: 19,
+    referrerPolicy: 'strict-origin-when-cross-origin',
+  }).addTo(map)
   marker = L.marker([props.lat, props.lng], { icon: brandPin() }).addTo(map)
 }
 
@@ -59,13 +61,6 @@ watch(
     }
   },
 )
-
-watch(isDark, (dark) => {
-  if (map && tiles && L) {
-    tiles.remove()
-    tiles = L.tileLayer(dark ? DARK : LIGHT, { attribution: ATTR, maxZoom: 19 }).addTo(map)
-  }
-})
 
 onMounted(init)
 onBeforeUnmount(() => {

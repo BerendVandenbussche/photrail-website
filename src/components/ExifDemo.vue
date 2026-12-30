@@ -213,7 +213,7 @@ function onPick(e: Event) {
               </button>
             </div>
 
-            <div v-if="hasAnyData" class="grid grid-cols-1 gap-px bg-ink-900/5 sm:grid-cols-2 dark:bg-white/5">
+            <div v-if="hasAnyData" class="grid grid-cols-1 gap-px bg-ink-900/5 sm:grid-cols-2 dark:bg-white/5 sm:[&>:last-child:nth-child(odd)]:col-span-2">
               <div
                 v-for="f in fields"
                 :key="f.label"
