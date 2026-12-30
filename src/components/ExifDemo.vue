@@ -18,6 +18,8 @@ const imageUrl = ref<string | null>(null)
 const inputEl = ref<HTMLInputElement | null>(null)
 
 const gps = ref<{ lat: number; lng: number; altitude: number | null } | null>(null)
+// Numeric EXIF orientation (1–8); `raw.Orientation` is exifr's English description.
+const orientation = ref<number | null>(null)
 // shallowRef: the parsed tag bag is plain data, no deep reactivity needed.
 const raw = shallowRef<Record<string, any> | null>(null)
 
@@ -30,6 +32,12 @@ interface Field {
 function fmtExposure(sec?: number): string | null {
   if (sec == null) return null
   return sec >= 1 ? `${sec}s` : `1/${Math.round(1 / sec)} s`
+}
+// Compass heading → "244° SW", using the localised name of the nearest of 8 points.
+function fmtDirection(deg?: number): string | null {
+  if (typeof deg !== 'number' || !Number.isFinite(deg)) return null
+  const rounded = Math.round(deg) % 360
+  return `${rounded}° ${t(`exifDemo.compass.${Math.round(rounded / 45) % 8}`)}`
 }
 function fmtDate(d?: Date | string): string | null {
   if (!d) return null
@@ -63,10 +71,11 @@ const fields = computed<Field[]>(() => {
     t('exifDemo.fields.altitude'),
     gps.value?.altitude != null ? t('exifDemo.altitudeValue', { m: Math.round(gps.value.altitude) }) : null,
   )
+  push('compass', t('exifDemo.fields.direction'), fmtDirection(r.GPSImgDirection))
   push(
     'image',
     t('exifDemo.fields.orientation'),
-    r.Orientation != null ? t(`exifDemo.orientation.${r.Orientation}`) : null,
+    orientation.value ? t(`exifDemo.orientation.${orientation.value}`) : null,
   )
   push('aperture', t('exifDemo.fields.aperture'), r.FNumber != null ? `f/${r.FNumber}` : null)
   push('clock', t('exifDemo.fields.shutter'), fmtExposure(r.ExposureTime))
@@ -89,6 +98,7 @@ function reset() {
   if (imageUrl.value) URL.revokeObjectURL(imageUrl.value)
   imageUrl.value = null
   gps.value = null
+  orientation.value = null
   raw.value = null
   if (inputEl.value) inputEl.value.value = ''
 }
@@ -107,11 +117,13 @@ async function handleFile(file: File) {
   try {
     const exifr = (await import('exifr')).default
     // Parse everything, then pull GPS separately for reliable decimal degrees.
-    const [parsed, coords] = await Promise.all([
+    const [parsed, coords, orient] = await Promise.all([
       // `tiff: true` pulls in IFD0 (Make/Model/Orientation) + EXIF + GPS + interop.
       exifr.parse(file, { tiff: true, exif: true, gps: true }).catch(() => null),
       exifr.gps(file).catch(() => null),
+      exifr.orientation(file).catch(() => null),
     ])
+    orientation.value = orient && orient >= 1 && orient <= 8 ? orient : null
     raw.value = parsed ?? {}
     if (coords && typeof coords.latitude === 'number' && typeof coords.longitude === 'number') {
       gps.value = {
